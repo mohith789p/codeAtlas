@@ -1,0 +1,9 @@
+/* Atmospheric Midnight-Indigo Gradient (no grid lines) */
+.chat-gradient-bg {
+  background-color: #070913;
+  background-image:
+    radial-gradient(ellipse 95% 70% at 12% 18%, rgba(28, 44, 108, 0.48) 0%, rgba(17, 24, 68, 0.28) 42%, transparent 75%),
+    radial-gradient(ellipse 75% 60% at 88% 82%, rgba(20, 36, 85, 0.32) 0%, rgba(10, 16, 42, 0.16) 50%, transparent 75%),
+    radial-gradient(circle at 50% 45%, rgba(14, 22, 54, 0.25) 0%, transparent 80%);
+  background-attachment: fixed;
+}
