@@ -9,11 +9,11 @@ import hashlib
 from pathlib import Path
 from typing import List, Optional
 
-from langchain_text_splitters import Language, RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from app.core.config import settings
 from app.models.indexing import CodeChunk, CodeMetadata, FileMetadata
-from app.utils.language_config import EXTENSION_TO_LANGUAGE, get_comment_prefix
+from app.utils.language_config import LANGUAGE_TO_SPLITTER, get_comment_prefix
 
 
 def _get_text_splitter(
@@ -22,10 +22,10 @@ def _get_text_splitter(
     overlap_chars: int,
 ) -> RecursiveCharacterTextSplitter:
     """Instantiates a syntax-aware text splitter tailored to the programming language."""
-    target_lang = EXTENSION_TO_LANGUAGE.get(language.lower())
+    target_lang = LANGUAGE_TO_SPLITTER.get(language.lower())
     if target_lang:
         return RecursiveCharacterTextSplitter.from_language(
-            language=Language(target_lang),
+            language=target_lang,
             chunk_size=chunk_chars,
             chunk_overlap=overlap_chars,
         )
